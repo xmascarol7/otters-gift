@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Otter's Christmas Gift</title>
-<meta name="description" content="A thank-you gift for Mrs Salter, Mrs Beckensale and Mrs Naylor from all of the Otters families.">
+<meta name="description" content="A thank-you gift for Mrs Salter, Mrs Beckerson and Mrs Naylor from all of the Otters families.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Otter's Christmas Gift!">
-<meta property="og:description" content="Chip in to say thank you to Mrs Salter, Mrs Beckensale and Mrs Naylor for a brilliant term.">
+<meta property="og:description" content="Chip in to say thank you to Mrs Salter, Mrs Beckerson and Mrs Naylor for a brilliant term.">
 <meta property="og:image" content="https://xmascarol7.github.io/otters-gift/assets/share.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2b5a43">
@@ -179,7 +179,7 @@
       <div>
         <p class="eyebrow">Otters class &middot; Christmas 2026</p>
         <h1>Otter's Christmas Gift!</h1>
-        <p class="lede">Mrs Salter, Mrs Beckensale and Mrs Naylor have given our Otters a brilliant term. Let's say a big thank you together.</p>
+        <p class="lede">Mrs Salter, Mrs Beckerson and Mrs Naylor have given our Otters a brilliant term. Let's say a big thank you together.</p>
       </div>
 
       <section class="paper pot" aria-labelledby="pot-label">
@@ -210,7 +210,7 @@
       <p>Every contribution, big or small, goes into one pot. We'll split it equally between:</p>
       <ul class="teachers">
         <li><span class="tag" aria-hidden="true">S</span>Mrs Salter</li>
-        <li><span class="tag" aria-hidden="true">B</span>Mrs Beckensale</li>
+        <li><span class="tag" aria-hidden="true">B</span>Mrs Beckerson</li>
         <li><span class="tag" aria-hidden="true">N</span>Mrs Naylor</li>
       </ul>
       <p class="extras">Each teacher gets a gift voucher. If we raise enough, we'll also add flowers or chocolates and a card to go with each voucher.</p>
@@ -228,7 +228,7 @@
           <select id="f-to" name="to">
             <option>All three teachers</option>
             <option>Mrs Salter</option>
-            <option>Mrs Beckensale</option>
+            <option>Mrs Beckerson</option>
             <option>Mrs Naylor</option>
           </select>
         </label>
@@ -253,8 +253,9 @@
 const CONFIG = {
   // Google Form that collects card messages. Fill in once the form exists.
   form: {
-    action: "",          // https://docs.google.com/forms/d/e/<id>/formResponse
-    fields: { name: "", to: "", message: "" }   // entry.123456 ids
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSe5qMceRNswvTZgT2IWEiSoiH34BQJXn4bZrv9H2rucIV__Cg/formResponse",
+    // The form has two questions; the chosen teacher goes at the start of the message.
+    fields: { name: "entry.645800085", message: "entry.852731717" }
   }
 };
 
@@ -315,8 +316,7 @@ form.addEventListener("submit", async (e) => {
   send.disabled = true; send.textContent = "Sending…";
   const body = new FormData();
   body.append(CONFIG.form.fields.name, name);
-  body.append(CONFIG.form.fields.to, to);
-  body.append(CONFIG.form.fields.message, text);
+  body.append(CONFIG.form.fields.message, "For " + to + ": " + text);
   try {
     // Google Forms doesn't send CORS headers, so the reply is opaque; a network failure still throws.
     await fetch(CONFIG.form.action, { method: "POST", mode: "no-cors", body });
