@@ -102,7 +102,7 @@
   }
   .btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 #8a241d; }
   .btn:active { transform: translateY(4px); box-shadow: 0 0 0 #8a241d; }
-  .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .btn:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .small { margin: 0; font-size: 14px; color: var(--ink-soft); }
   .small strong { color: var(--ink); }
   .qr { display: none; }
@@ -127,7 +127,7 @@
   form { display: grid; gap: 14px; }
   label { font-weight: 800; font-size: 15px; display: grid; gap: 6px; }
   label .hint { font-weight: 600; color: var(--ink-soft); font-size: 13px; }
-  input, select, textarea {
+  input, textarea {
     font: inherit; font-size: 16px; color: var(--ink); width: 100%;
     background: #fff; border: 2px solid #ddd3c2; border-radius: 10px; padding: 11px 13px;
   }
@@ -224,15 +224,8 @@
           <span class="hint">For example, "Ava and her mum"</span>
           <input id="f-name" name="name" autocomplete="name" maxlength="80" required>
         </label>
-        <label for="f-to">Who is it for?
-          <select id="f-to" name="to">
-            <option>All three teachers</option>
-            <option>Mrs Salter</option>
-            <option>Mrs Beckerson</option>
-            <option>Mrs Naylor</option>
-          </select>
-        </label>
         <label for="f-message">Your message
+          <span class="hint">Writing to one teacher in particular? Just say so in your message.</span>
           <textarea id="f-message" name="message" maxlength="600" required></textarea>
         </label>
         <div class="count" id="f-count">0 / 600</div>
@@ -254,7 +247,6 @@ const CONFIG = {
   // Google Form that collects card messages. Fill in once the form exists.
   form: {
     action: "https://docs.google.com/forms/d/e/1FAIpQLSe5qMceRNswvTZgT2IWEiSoiH34BQJXn4bZrv9H2rucIV__Cg/formResponse",
-    // The form has two questions; the chosen teacher goes at the start of the message.
     fields: { name: "entry.645800085", message: "entry.852731717" }
   }
 };
@@ -300,7 +292,6 @@ msg.addEventListener("input", () => { count.textContent = msg.value.length + " /
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = document.getElementById("f-name").value.trim();
-  const to = document.getElementById("f-to").value;
   const text = msg.value.trim();
   status.className = "status";
   if (!name || !text) {
@@ -316,7 +307,7 @@ form.addEventListener("submit", async (e) => {
   send.disabled = true; send.textContent = "Sending…";
   const body = new FormData();
   body.append(CONFIG.form.fields.name, name);
-  body.append(CONFIG.form.fields.message, "For " + to + ": " + text);
+  body.append(CONFIG.form.fields.message, text);
   try {
     // Google Forms doesn't send CORS headers, so the reply is opaque; a network failure still throws.
     await fetch(CONFIG.form.action, { method: "POST", mode: "no-cors", body });
