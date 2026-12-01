@@ -9,7 +9,8 @@ Commands
 
 Settings come from environment variables (see .env.example). Standard library only.
 """
-import base64, datetime as dt, http.server, json, os, secrets, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
+import base64, datetime as dt, json, os, secrets, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
+import http.server as httpserver
 
 API = "https://api.monzo.com"
 DATA = os.environ.get("DATA_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"))
@@ -126,7 +127,7 @@ def cmd_auth():
     got = {}
     port = urllib.parse.urlparse(REDIRECT).port or 80
 
-    class H(http.server.BaseHTTPRequestHandler):
+    class H(httpserver.BaseHTTPRequestHandler):
         def do_GET(self):
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             if q.get("state", [""])[0] == state and "code" in q:
@@ -147,7 +148,7 @@ def cmd_auth():
     print("\n1. A browser window will open. Enter your email; Monzo emails you a login link.")
     print("   Open that link ON THIS COMPUTER (or copy it into this browser).\n   " + url + "\n")
     webbrowser.open(url)
-    srv = http.server.HTTPServer(("127.0.0.1", port), H)
+    srv = httpserver.HTTPServer(("127.0.0.1", port), H)
     while "code" not in got:
         srv.handle_request()
     token_request({"grant_type": "authorization_code", "redirect_uri": REDIRECT, "code": got["code"]})
