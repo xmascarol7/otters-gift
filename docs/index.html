@@ -314,10 +314,7 @@ async function loadTotal() {
     const d = await r.json();
     const pounds = (Number(d.total_pence) || 0) / 100;
     amount.textContent = Number.isInteger(pounds) ? gbp.format(pounds) : gbpExact.format(pounds);
-    // The £1 test payment is counted in total.json; don't show it as a separate contributor.
-    const TEST_PAYMENTS = 1;
-    const raw = Number(d.count) || 0;
-    const n = pounds > 0 ? Math.max(1, raw - TEST_PAYMENTS) : 0;
+    const n = Number(d.count) || 0;
     const people = n === 0 ? "Be the first to give" : (n === 1 ? "From 1 contribution" : "From " + n + " contributions");
     meta.textContent = d.updated ? people + " · updated " + ago(d.updated) : people;
   } catch (e) {
