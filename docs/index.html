@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Otter's Christmas Gift</title>
+<title>Otters Christmas Gift</title>
 <meta name="description" content="A thank-you gift for Mrs Salter, Mrs Beckerson and Mrs Naylor from all of the Otters families.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Otter's Christmas Gift!">
+<meta property="og:title" content="Otters Christmas Gift!">
 <meta property="og:description" content="Chip in to say thank you to Mrs Salter, Mrs Beckerson and Mrs Naylor for a brilliant term.">
 <meta property="og:image" content="https://otters2026.carrollparker.me/assets/share.jpg">
 <meta property="og:type" content="website">
@@ -103,11 +103,11 @@
   .btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 #8a241d; }
   .btn:active { transform: translateY(4px); box-shadow: 0 0 0 #8a241d; }
   .btn:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .small { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .paper .small { margin: 0; font-size: 14px; color: var(--ink-soft); }
   .small strong { color: var(--ink); }
   .qr { display: none; }
-  .qr img { width: 150px; height: 150px; display: block; border-radius: 8px; border: 1px solid #e6dfd2; }
-  .qr p { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); text-align: center; max-width: 150px; }
+  .qr img { width: var(--qr); height: var(--qr); display: block; border-radius: 8px; border: 1px solid #e6dfd2; }
+  .qr p { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); text-align: center; max-width: var(--qr); }
 
   /* lower cards */
   .cards { display: grid; gap: 28px; align-items: start; }
@@ -152,7 +152,7 @@
     .cards { grid-template-columns: 1fr 1fr; gap: 36px; }
     .cards .paper:first-child { transform: rotate(-.6deg); }
     .cards .paper:last-child { transform: rotate(.5deg); }
-    .pay-row { grid-template-columns: 1fr auto; gap: 24px; }
+    .pay-row { --qr: 196px; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
     .qr { display: block; }
     .paper { padding: 36px 36px; }
   }
@@ -177,8 +177,7 @@
 
     <div style="display:grid; gap:22px; min-width:0;">
       <div>
-        <p class="eyebrow">Otters class &middot; Christmas 2026</p>
-        <h1>Otter's Christmas Gift!</h1>
+        <h1>Otters Christmas Gift!</h1>
         <p class="lede">Mrs Salter, Mrs Beckerson and Mrs Naylor have given our Otters a brilliant term. Let's say a big thank you together.</p>
       </div>
 
@@ -190,12 +189,12 @@
         </div>
         <div class="pay-row">
           <div style="display:grid; gap:12px; min-width:0;">
-            <a class="btn" id="pay" href="https://monzo.me/bryancarroll?d=Otters%20Christmas%20gift" target="_blank" rel="noopener">Chip in with Monzo</a>
-            <p class="small">You don't need a Monzo account. The link also takes card, Apple Pay and Google Pay. Give whatever feels right.</p>
+            <a class="btn" id="pay" href="https://monzo.me/bryancarroll?d=Otters%20Christmas%20gift" target="_blank" rel="noopener">Give your gift</a>
+            <p class="small">Pay by card, Apple Pay, Google Pay or Monzo. You don't need a Monzo account. Give whatever feels right.</p>
             <p class="small">Please leave the note as <strong>Otters Christmas gift</strong> so your gift is added to the total.</p>
           </div>
           <div class="qr">
-            <img src="assets/monzo-qr.png" width="150" height="150" alt="QR code for the Monzo payment link">
+            <img src="assets/monzo-qr.png" width="196" height="196" alt="QR code for the Monzo payment link">
             <p>On a computer? Scan with your phone camera.</p>
           </div>
         </div>
@@ -206,14 +205,14 @@
   <main class="cards">
     <section class="paper" aria-labelledby="why">
       <h2 id="why">A thank you from all of us</h2>
-      <p>From morning hellos and reading books to lost jumpers, wobbly teeth and a lot of glitter, our teachers have looked after the Otters with patience and kindness all term. A gift from every family is a lovely way to show how much that means to us.</p>
+      <p>Whether it's morning hellos, reading books, teaching sounds and words, or just giving a needed hug, our teachers have looked after our Otters with patience and kindness all term. A gift from all of us is a lovely way to show how much that means!</p>
       <p>Every contribution, big or small, goes into one pot. We'll split it equally between:</p>
       <ul class="teachers">
         <li><span class="tag" aria-hidden="true">S</span>Mrs Salter</li>
         <li><span class="tag" aria-hidden="true">B</span>Mrs Beckerson</li>
         <li><span class="tag" aria-hidden="true">N</span>Mrs Naylor</li>
       </ul>
-      <p class="extras">Each teacher gets a gift voucher. If we raise enough, we'll also add flowers or chocolates and a card to go with each voucher.</p>
+      <p class="extras">We'll give a gift voucher to each teacher. If we raise enough, we'll add flowers, chocolate, and a card to go with each voucher.</p>
     </section>
 
     <section class="paper" aria-labelledby="msg">
@@ -272,7 +271,7 @@ async function loadTotal() {
     const pounds = (Number(d.total_pence) || 0) / 100;
     amount.textContent = Number.isInteger(pounds) ? gbp.format(pounds) : gbpExact.format(pounds);
     const n = Number(d.count) || 0;
-    const people = n === 0 ? "Be the first to chip in" : (n === 1 ? "From 1 contribution" : "From " + n + " contributions");
+    const people = n === 0 ? "Be the first to give" : (n === 1 ? "From 1 contribution" : "From " + n + " contributions");
     meta.textContent = d.updated ? people + " · updated " + ago(d.updated) : people;
   } catch (e) {
     if (amount.textContent.includes("—")) meta.textContent = "The total will show here shortly.";
