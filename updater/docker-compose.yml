@@ -1,0 +1,13 @@
+services:
+  gift-pot-sync:
+    image: python:3.12-alpine
+    container_name: gift-pot-sync
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      TZ: Europe/London
+    volumes:
+      - ./monzo_sync.py:/app/monzo_sync.py:ro
+      - ./data:/data
+    command: ["python", "-u", "/app/monzo_sync.py", "run"]

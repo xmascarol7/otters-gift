@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Otter's Christmas Gift</title>
+<meta name="description" content="A thank-you gift for Mrs Salter, Mrs Beckensale and Mrs Naylor from all of the Otters families.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Otter's Christmas Gift!">
+<meta property="og:description" content="Chip in to say thank you to Mrs Salter, Mrs Beckensale and Mrs Naylor for a brilliant term.">
+<meta property="og:image" content="https://xmascarol7.github.io/otters-gift/assets/share.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2b5a43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='22' width='48' height='36' rx='4' fill='%23b8352c'/%3E%3Crect x='28' y='22' width='8' height='36' fill='%23e7b53e'/%3E%3Crect x='4' y='16' width='56' height='10' rx='3' fill='%23c9443a'/%3E%3Cpath d='M32 16c-6-10-16-8-12-2 2 3 8 2 12 2 4 0 10 1 12-2 4-6-6-8-12 2z' fill='%23e7b53e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+  /* Layout: kraft-paper board; torn white paper cards pinned on it. Desktop = picture + pot side by side, then two cards; phone = one column, pay button first. */
+  :root {
+    color-scheme: light;
+    --kraft: #c9a678;
+    --kraft-dark: #a9875b;
+    --paper: #fffdf8;
+    --ink: #2a2620;
+    --ink-soft: #5f574b;
+    --pine: #2b5a43;
+    --pine-deep: #1d4632;
+    --berry: #b8352c;
+    --gold: #e7b53e;
+    --sky: #dbe8f0;
+    --display: "Grandstander", "Trebuchet MS", system-ui, sans-serif;
+    --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background-color: var(--kraft);
+    /* kraft fibres */
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.10) 0 1px, transparent 2px),
+      radial-gradient(circle at 70% 80%, rgba(80,50,20,.10) 0 1px, transparent 2px),
+      radial-gradient(circle at 40% 60%, rgba(80,50,20,.07) 0 1px, transparent 1.5px);
+    background-size: 23px 23px, 31px 31px, 17px 17px;
+    min-height: 100vh;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: max(28px, env(safe-area-inset-top, 0px)) max(40px, env(safe-area-inset-bottom, 0px));
+    display: grid; gap: 28px;
+  }
+
+  /* torn paper: jagged top + bottom edge via clip-path set in JS fallback-free CSS polygons */
+  .paper {
+    background: var(--paper);
+    position: relative;
+    padding: 28px 26px;
+    filter: drop-shadow(0 2px 0 rgba(60,40,15,.18)) drop-shadow(0 10px 18px rgba(60,40,15,.22));
+    clip-path: polygon(0% 1.2%, 4% 0.2%, 9% 1%, 14% 0%, 21% 0.9%, 27% 0.1%, 33% 1.1%, 40% 0.2%, 46% 0.8%, 53% 0%, 60% 1%, 66% 0.3%, 72% 1.2%, 79% 0.2%, 85% 0.9%, 91% 0%, 96% 1%, 100% 0.3%,
+      100% 99%, 95% 99.9%, 89% 99.1%, 83% 100%, 77% 99.2%, 70% 99.9%, 64% 99%, 57% 100%, 51% 99.3%, 44% 99.9%, 38% 99%, 31% 100%, 25% 99.2%, 18% 99.9%, 12% 99.1%, 6% 100%, 0% 99.3%);
+  }
+  .paper::after { /* stitched felt edge, like the picture */
+    content: ""; position: absolute; inset: 12px;
+    border: 2px dashed rgba(43,90,67,.28); border-radius: 6px; pointer-events: none;
+  }
+
+  /* hero */
+  .hero { display: grid; gap: 24px; align-items: center; }
+  .picture { margin: 0; transform: rotate(-1.4deg); }
+  .picture img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 12px 26px rgba(60,40,15,.35); }
+  .eyebrow { margin: 0 0 6px; font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--pine-deep); }
+  h1 {
+    font-family: var(--display); font-weight: 800; margin: 0;
+    font-size: clamp(38px, 7vw, 64px); line-height: 1.02; color: var(--paper);
+    text-shadow: 0 3px 0 var(--berry), 0 6px 14px rgba(60,30,10,.35);
+    text-wrap: balance;
+  }
+  .lede { margin: 14px 0 0; font-size: 19px; font-weight: 600; color: #2f2416; max-width: 34ch; }
+
+  /* the pot */
+  .pot { display: grid; gap: 18px; }
+  .pot-label { margin: 0; font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+  .amount { font-family: var(--display); font-weight: 800; font-size: clamp(52px, 10vw, 76px); line-height: 1; color: var(--pine); font-variant-numeric: tabular-nums; }
+  .amount-meta { margin: 6px 0 0; color: var(--ink-soft); font-size: 15px; }
+  .pay-row { display: grid; gap: 18px; align-items: center; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--berry); color: #fff; text-decoration: none;
+    font-family: var(--display); font-weight: 700; font-size: 21px;
+    padding: 16px 22px; border-radius: 14px;
+    box-shadow: 0 4px 0 #8a241d; transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 #8a241d; }
+  .btn:active { transform: translateY(4px); box-shadow: 0 0 0 #8a241d; }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .small { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .small strong { color: var(--ink); }
+  .qr { display: none; }
+  .qr img { width: 150px; height: 150px; display: block; border-radius: 8px; border: 1px solid #e6dfd2; }
+  .qr p { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); text-align: center; max-width: 150px; }
+
+  /* lower cards */
+  .cards { display: grid; gap: 28px; align-items: start; }
+  h2 { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.15; margin: 0 0 12px; color: var(--pine-deep); text-wrap: balance; }
+  .paper p { margin: 0 0 12px; }
+  .teachers { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
+  .teachers li { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; }
+  .tag {
+    flex: none; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; color: #fff; font-family: var(--display); font-size: 15px;
+  }
+  .teachers li:nth-child(1) .tag { background: var(--berry); }
+  .teachers li:nth-child(2) .tag { background: var(--pine); }
+  .teachers li:nth-child(3) .tag { background: #c58b16; }
+  .extras { background: var(--sky); border-radius: 10px; padding: 12px 16px; font-size: 15px; margin-top: 4px; }
+
+  form { display: grid; gap: 14px; }
+  label { font-weight: 800; font-size: 15px; display: grid; gap: 6px; }
+  label .hint { font-weight: 600; color: var(--ink-soft); font-size: 13px; }
+  input, select, textarea {
+    font: inherit; font-size: 16px; color: var(--ink); width: 100%;
+    background: #fff; border: 2px solid #ddd3c2; border-radius: 10px; padding: 11px 13px;
+  }
+  textarea { min-height: 130px; resize: vertical; }
+  button[type=submit] {
+    font-family: var(--display); font-weight: 700; font-size: 18px; color: #fff; cursor: pointer;
+    background: var(--pine); border: 0; border-radius: 12px; padding: 13px 20px; box-shadow: 0 4px 0 var(--pine-deep);
+    justify-self: start;
+  }
+  button[type=submit]:disabled { opacity: .6; cursor: wait; }
+  .count { font-size: 13px; color: var(--ink-soft); text-align: right; margin-top: -8px; }
+  .status { margin: 0; font-weight: 700; }
+  .status.ok { color: var(--pine); }
+  .status.err { color: var(--berry); }
+
+  footer { text-align: center; color: #3b2e1d; font-size: 14px; }
+  footer p { margin: 4px 0; }
+
+  @media (min-width: 880px) {
+    .wrap { gap: 40px; padding-block: 48px 56px; }
+    .hero { grid-template-columns: 1.05fr 1fr; gap: 48px; }
+    .cards { grid-template-columns: 1fr 1fr; gap: 36px; }
+    .cards .paper:first-child { transform: rotate(-.6deg); }
+    .cards .paper:last-child { transform: rotate(.5deg); }
+    .pay-row { grid-template-columns: 1fr auto; gap: 24px; }
+    .qr { display: block; }
+    .paper { padding: 36px 36px; }
+  }
+  @media (max-width: 879px) {
+    .picture { max-width: 520px; justify-self: center; transform: rotate(-1deg); }
+    .lede { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #snow { display: none; }
+    .btn, .btn:hover, .btn:active { transition: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="hero">
+    <figure class="picture">
+      <img src="assets/otter.jpg" width="1024" height="1024" alt="A smiling otter in a Santa hat holds a wrapped present beside a decorated Christmas tree in the snow.">
+    </figure>
+
+    <div style="display:grid; gap:22px; min-width:0;">
+      <div>
+        <p class="eyebrow">Otters class &middot; Christmas 2026</p>
+        <h1>Otter's Christmas Gift!</h1>
+        <p class="lede">Mrs Salter, Mrs Beckensale and Mrs Naylor have given our Otters a brilliant term. Let's say a big thank you together.</p>
+      </div>
+
+      <section class="paper pot" aria-labelledby="pot-label">
+        <div>
+          <p class="pot-label" id="pot-label">In the pot so far</p>
+          <div class="amount" id="amount" aria-live="polite">&pound;&mdash;</div>
+          <p class="amount-meta" id="amount-meta">Checking the pot&hellip;</p>
+        </div>
+        <div class="pay-row">
+          <div style="display:grid; gap:12px; min-width:0;">
+            <a class="btn" id="pay" href="https://monzo.me/bryancarroll?d=Otters%20Christmas%20gift" target="_blank" rel="noopener">Chip in with Monzo</a>
+            <p class="small">You don't need a Monzo account. The link also takes card, Apple Pay and Google Pay. Give whatever feels right.</p>
+            <p class="small">Please leave the note as <strong>Otters Christmas gift</strong> so your gift is added to the total.</p>
+          </div>
+          <div class="qr">
+            <img src="assets/monzo-qr.png" width="150" height="150" alt="QR code for the Monzo payment link">
+            <p>On a computer? Scan with your phone camera.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="cards">
+    <section class="paper" aria-labelledby="why">
+      <h2 id="why">A thank you from all of us</h2>
+      <p>From morning hellos and reading books to lost jumpers, wobbly teeth and a lot of glitter, our teachers have looked after the Otters with patience and kindness all term. A gift from every family is a lovely way to show how much that means to us.</p>
+      <p>Every contribution, big or small, goes into one pot. We'll split it equally between:</p>
+      <ul class="teachers">
+        <li><span class="tag" aria-hidden="true">S</span>Mrs Salter</li>
+        <li><span class="tag" aria-hidden="true">B</span>Mrs Beckensale</li>
+        <li><span class="tag" aria-hidden="true">N</span>Mrs Naylor</li>
+      </ul>
+      <p class="extras">Each teacher gets a gift voucher. If we raise enough, we'll also add flowers or chocolates and a card to go with each voucher.</p>
+    </section>
+
+    <section class="paper" aria-labelledby="msg">
+      <h2 id="msg">Write a message for the card</h2>
+      <p>Add a few words from you or your child and we'll copy them into the card.</p>
+      <form id="message-form" novalidate>
+        <label for="f-name">Your name
+          <span class="hint">For example, "Ava and her mum"</span>
+          <input id="f-name" name="name" autocomplete="name" maxlength="80" required>
+        </label>
+        <label for="f-to">Who is it for?
+          <select id="f-to" name="to">
+            <option>All three teachers</option>
+            <option>Mrs Salter</option>
+            <option>Mrs Beckensale</option>
+            <option>Mrs Naylor</option>
+          </select>
+        </label>
+        <label for="f-message">Your message
+          <textarea id="f-message" name="message" maxlength="600" required></textarea>
+        </label>
+        <div class="count" id="f-count">0 / 600</div>
+        <button type="submit" id="f-send">Send message</button>
+        <p class="status" id="f-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Payments go to Bryan Carroll through Monzo. The total updates by itself every few minutes.</p>
+    <p>Only the total is shown here. Nobody's name or amount is published.</p>
+  </footer>
+</div>
+
+<script>
+/* ---- settings ---- */
+const CONFIG = {
+  // Google Form that collects card messages. Fill in once the form exists.
+  form: {
+    action: "",          // https://docs.google.com/forms/d/e/<id>/formResponse
+    fields: { name: "", to: "", message: "" }   // entry.123456 ids
+  }
+};
+
+/* ---- the pot total (total.json is written by the Monzo sync on the NAS) ---- */
+const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
+const gbpExact = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
+function ago(iso) {
+  const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (!isFinite(mins)) return "";
+  if (mins < 2) return "just now";
+  if (mins < 60) return mins + " minutes ago";
+  const h = Math.round(mins / 60);
+  return h < 24 ? h + (h === 1 ? " hour ago" : " hours ago") : new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+async function loadTotal() {
+  const amount = document.getElementById("amount");
+  const meta = document.getElementById("amount-meta");
+  try {
+    const r = await fetch("total.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const pounds = (Number(d.total_pence) || 0) / 100;
+    amount.textContent = Number.isInteger(pounds) ? gbp.format(pounds) : gbpExact.format(pounds);
+    const n = Number(d.count) || 0;
+    const people = n === 0 ? "Be the first to chip in" : (n === 1 ? "From 1 contribution" : "From " + n + " contributions");
+    meta.textContent = d.updated ? people + " · updated " + ago(d.updated) : people;
+  } catch (e) {
+    if (amount.textContent.includes("—")) meta.textContent = "The total will show here shortly.";
+  }
+}
+loadTotal();
+setInterval(loadTotal, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadTotal(); });
+
+/* ---- card messages ---- */
+const form = document.getElementById("message-form");
+const msg = document.getElementById("f-message");
+const count = document.getElementById("f-count");
+const status = document.getElementById("f-status");
+const send = document.getElementById("f-send");
+msg.addEventListener("input", () => { count.textContent = msg.value.length + " / 600"; });
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = document.getElementById("f-name").value.trim();
+  const to = document.getElementById("f-to").value;
+  const text = msg.value.trim();
+  status.className = "status";
+  if (!name || !text) {
+    status.textContent = "Please add your name and a message.";
+    status.classList.add("err");
+    return;
+  }
+  if (!CONFIG.form.action) {
+    status.textContent = "Messages open very soon. Please try again later.";
+    status.classList.add("err");
+    return;
+  }
+  send.disabled = true; send.textContent = "Sending…";
+  const body = new FormData();
+  body.append(CONFIG.form.fields.name, name);
+  body.append(CONFIG.form.fields.to, to);
+  body.append(CONFIG.form.fields.message, text);
+  try {
+    // Google Forms doesn't send CORS headers, so the reply is opaque; a network failure still throws.
+    await fetch(CONFIG.form.action, { method: "POST", mode: "no-cors", body });
+    form.reset(); count.textContent = "0 / 600";
+    status.textContent = "Thank you! Your message will go in the card.";
+    status.classList.add("ok");
+  } catch (err) {
+    status.textContent = "That didn't send. Check your connection and try again.";
+    status.classList.add("err");
+  } finally {
+    send.disabled = false; send.textContent = "Send message";
+  }
+});
+
+/* ---- gentle snowfall ---- */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.getElementById("snow"), ctx = c.getContext("2d");
+  let w, h, flakes = [];
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr;
+    c.style.width = w + "px"; c.style.height = h + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, w / 18));
+    flakes = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.6, s: .3 + Math.random() * .7, d: Math.random() * 6.28 }));
+  }
+  function tick() {
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(255,255,255,.85)";
+    for (const f of flakes) {
+      f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .35;
+      if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  addEventListener("resize", size); size(); tick();
+})();
+</script>
+</body>
+</html>
