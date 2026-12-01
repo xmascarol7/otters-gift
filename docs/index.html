@@ -75,7 +75,10 @@
   }
 
   /* hero */
-  .hero { display: grid; gap: 24px; align-items: center; }
+  .hero { display: grid; gap: 24px; align-items: center; grid-template-areas: "pic" "intro" "pot"; }
+  .hero .intro { grid-area: intro; min-width: 0; }
+  .hero .picture { grid-area: pic; }
+  .hero .pot { grid-area: pot; min-width: 0; }
   .picture { margin: 0; transform: rotate(-1.4deg); }
   .picture img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 12px 26px rgba(60,40,15,.35); }
   .eyebrow { margin: 0 0 6px; font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--pine-deep); }
@@ -164,7 +167,9 @@
 
   @media (min-width: 880px) {
     .wrap { gap: 40px; padding-block: 48px 56px; }
-    .hero { grid-template-columns: 1.05fr 1fr; gap: 48px; }
+    .hero { grid-template-columns: 1.05fr 1fr; grid-template-areas: "intro intro" "pic pot"; column-gap: 48px; row-gap: 36px; }
+    h1 { font-size: clamp(64px, 7.4vw, 88px); }
+    .lede { max-width: 60ch; font-size: 20px; }
     .cards { grid-template-columns: 1fr 1fr; gap: 36px; }
     .cards .paper:first-child { transform: rotate(-.6deg); }
     .cards .paper:last-child { transform: rotate(.5deg); }
@@ -187,35 +192,32 @@
 
 <div class="wrap">
   <header class="hero">
+    <div class="intro">
+      <h1>Otters Christmas Gift!</h1>
+      <p class="lede">Mrs Salter, Mrs Beckerson and Mrs Naylor have given our Otters a brilliant term. Let's say a big thank you together.</p>
+    </div>
+
     <figure class="picture">
       <img src="assets/otter.jpg" width="1024" height="1024" alt="A smiling otter in a Santa hat holds a wrapped present beside a decorated Christmas tree in the snow.">
     </figure>
 
-    <div style="display:grid; gap:22px; min-width:0;">
+    <section class="paper pot" aria-labelledby="pot-label">
       <div>
-        <h1>Otters Christmas Gift!</h1>
-        <p class="lede">Mrs Salter, Mrs Beckerson and Mrs Naylor have given our Otters a brilliant term. Let's say a big thank you together.</p>
+        <p class="pot-label" id="pot-label">In the pot so far</p>
+        <div class="amount" id="amount" aria-live="polite">&pound;&mdash;</div>
+        <p class="amount-meta" id="amount-meta">Checking the pot&hellip;</p>
       </div>
-
-      <section class="paper pot" aria-labelledby="pot-label">
-        <div>
-          <p class="pot-label" id="pot-label">In the pot so far</p>
-          <div class="amount" id="amount" aria-live="polite">&pound;&mdash;</div>
-          <p class="amount-meta" id="amount-meta">Checking the pot&hellip;</p>
+      <div class="pay-row">
+        <div style="display:grid; gap:12px; min-width:0;">
+          <a class="btn" id="pay" href="https://monzo.me/bryancarroll?d=Otters%20Christmas%20gift" target="_blank" rel="noopener">Give your gift</a>
+          <p class="small">This will open a Monzo pay link where you can pay by card or bank transfer. Please leave the note as <strong>Otters Christmas gift</strong> so your gift is added to the total. Give whatever feels right.</p>
         </div>
-        <div class="pay-row">
-          <div style="display:grid; gap:12px; min-width:0;">
-            <a class="btn" id="pay" href="https://monzo.me/bryancarroll?d=Otters%20Christmas%20gift" target="_blank" rel="noopener">Give your gift</a>
-            <p class="small">Pay by card, Apple Pay, Google Pay or bank transfer. Give whatever feels right.</p>
-            <p class="small">Please leave the note as <strong>Otters Christmas gift</strong> so your gift is added to the total.</p>
-          </div>
-          <div class="qr">
-            <img src="assets/monzo-qr.png" width="196" height="196" alt="QR code for the Monzo payment link">
-            <p>On a computer? Scan with your phone camera.</p>
-          </div>
+        <div class="qr">
+          <img src="assets/monzo-qr.png" width="196" height="196" alt="QR code for the Monzo payment link">
+          <p>On a computer? Scan with your phone camera.</p>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </header>
 
   <main class="cards">
