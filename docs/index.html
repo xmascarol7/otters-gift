@@ -7,7 +7,7 @@
 <meta name="description" content="A thank-you gift for Mrs Salter, Mrs Beckerson and Mrs Naylor from all of the Otters families.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Otters Christmas Gift!">
-<meta property="og:description" content="Chip in to say thank you to Mrs Salter, Mrs Beckerson and Mrs Naylor for a brilliant term.">
+<meta property="og:description" content="The collection is now closed. Thank you to everyone who contributed.">
 <meta property="og:image" content="https://otters2026.carrollparker.me/assets/share.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2b5a43">
@@ -93,25 +93,7 @@
 
   /* the pot */
   .pot { display: grid; gap: 18px; }
-  .pot-label { margin: 0; font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
-  .amount { font-family: var(--display); font-weight: 800; font-size: clamp(52px, 10vw, 76px); line-height: 1; color: var(--pine); font-variant-numeric: tabular-nums; }
-  .amount-meta { margin: 6px 0 0; color: var(--ink-soft); font-size: 15px; }
-  .pay-row { display: grid; gap: 18px; align-items: center; }
-  .btn {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    background: var(--berry); color: #fff; text-decoration: none;
-    font-family: var(--display); font-weight: 700; font-size: 21px;
-    padding: 16px 22px; border-radius: 14px;
-    box-shadow: 0 4px 0 #8a241d; transition: transform .12s, box-shadow .12s;
-  }
-  .btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 #8a241d; }
-  .btn:active { transform: translateY(4px); box-shadow: 0 0 0 #8a241d; }
-  .btn:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .paper .small { margin: 0; font-size: 14px; color: var(--ink-soft); }
-  .small strong { color: var(--ink); }
-  .qr { display: none; }
-  .qr img { width: var(--qr); height: var(--qr); display: block; border-radius: 8px; border: 1px solid #e6dfd2; }
-  .qr p { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); text-align: center; max-width: var(--qr); }
+  .closed { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.3; color: var(--pine-deep); text-align: center; text-wrap: balance; }
 
   /* lower cards */
   .cards { display: grid; gap: 28px; align-items: start; }
@@ -147,22 +129,6 @@
   .status.ok { color: var(--pine); }
   .status.err { color: var(--berry); }
 
-  /* spread the word */
-  .share { display: grid; gap: 18px; align-items: center; }
-  .share h2 { margin-bottom: 6px; }
-  .share p { margin: 0; }
-  .share-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .share-btn {
-    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
-    font: inherit; font-weight: 800; font-size: 16px; text-decoration: none;
-    padding: 11px 16px; border-radius: 12px; border: 2px solid var(--pine); color: var(--pine-deep); background: #fff;
-  }
-  .share-btn svg { width: 18px; height: 18px; flex: none; }
-  .share-btn.primary { background: var(--pine); color: #fff; box-shadow: 0 3px 0 var(--pine-deep); }
-  .share-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .share-status { font-size: 14px; color: var(--pine); font-weight: 700; min-height: 1.4em; }
-  @media (min-width: 880px) { .share { grid-template-columns: 1fr auto; gap: 32px; } }
-
   footer { text-align: center; color: #3b2e1d; font-size: 14px; }
   footer p { margin: 4px 0; }
 
@@ -174,8 +140,6 @@
     .cards { grid-template-columns: 1fr 1fr; gap: 36px; }
     .cards .paper:first-child { transform: rotate(-.6deg); }
     .cards .paper:last-child { transform: rotate(.5deg); }
-    .pay-row { --qr: 196px; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
-    .qr { display: block; }
     .paper { padding: 36px 36px; }
   }
   @media (max-width: 879px) {
@@ -196,29 +160,14 @@
     <div class="intro">
       <h1>Otters Christmas Gift!</h1>
       <p class="lede">Mrs Salter, Mrs Beckerson and Mrs Naylor have given our Otters a brilliant term. Let's say a big thank you together.</p>
-      <p class="lede when">The collection is open until <strong>11&nbsp;December</strong>, and we'll give the gifts in the last week of term.</p>
     </div>
 
     <figure class="picture">
       <img src="assets/otter.jpg" width="1024" height="1024" alt="A smiling otter in a Santa hat holds a wrapped present beside a decorated Christmas tree in the snow.">
     </figure>
 
-    <section class="paper pot" aria-labelledby="pot-label">
-      <div>
-        <p class="pot-label" id="pot-label">In the pot so far</p>
-        <div class="amount" id="amount" aria-live="polite">&pound;&mdash;</div>
-        <p class="amount-meta" id="amount-meta">Checking the pot&hellip;</p>
-      </div>
-      <div class="pay-row">
-        <div style="display:grid; gap:12px; min-width:0;">
-          <a class="btn" id="pay" href="https://monzo.me/bryancarroll?d=Otters%20Christmas%20gift" target="_blank" rel="noopener">Give your gift</a>
-          <p class="small">This will open a Monzo pay link where you can pay by card or bank transfer. Please leave the note as <strong>Otters Christmas gift</strong> so your gift is added to the total. Give whatever feels right.</p>
-        </div>
-        <div class="qr">
-          <img src="assets/monzo-qr.png" width="196" height="196" alt="QR code for the Monzo payment link">
-          <p>On a computer? Scan with your phone camera.</p>
-        </div>
-      </div>
+    <section class="paper pot" aria-label="Collection closed">
+      <p class="closed">Collection is closed. 17 of us contributed &pound;300 towards our teachers' Christmas gifts this year!</p>
     </section>
   </header>
 
@@ -226,7 +175,7 @@
     <section class="paper" aria-labelledby="why">
       <h2 id="why">A thank you from all of us</h2>
       <p>Whether it's morning hellos, reading books, teaching sounds and words, or just giving a needed hug, our teachers have looked after our Otters with patience and kindness all term. A gift from all of us is a lovely way to show how much that means!</p>
-      <p>Every contribution, big or small, goes into one pot. We'll split it equally between:</p>
+      <p>Every contribution, big or small, went into one pot. We'll split it equally between:</p>
       <ul class="teachers">
         <li><span class="tag" aria-hidden="true">S</span>Mrs Salter</li>
         <li><span class="tag" aria-hidden="true">B</span>Mrs Beckerson</li>
@@ -254,32 +203,7 @@
     </section>
   </main>
 
-  <section class="paper share" aria-labelledby="share-h">
-    <div>
-      <h2 id="share-h">Spread the word</h2>
-      <p>Some parents are not on the group WhatsApp. Please pass this page along if you know them!</p>
-    </div>
-    <div style="display:grid; gap:6px;">
-      <div class="share-actions">
-        <button type="button" class="share-btn primary" id="share-native" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-          Share this page</button>
-        <a class="share-btn" id="share-wa" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-          WhatsApp</a>
-        <a class="share-btn" id="share-email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          Email</a>
-        <button type="button" class="share-btn" id="share-copy">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          Copy link</button>
-      </div>
-      <p class="share-status" id="share-status" role="status"></p>
-    </div>
-  </section>
-
   <footer>
-    <p>Payments go to Bryan Carroll through Monzo. The total updates by itself within a couple of minutes of each gift.</p>
     <p>Only the total is shown here. Nobody's name or amount is published.</p>
   </footer>
 </div>
@@ -293,37 +217,6 @@ const CONFIG = {
     fields: { name: "entry.645800085", message: "entry.852731717" }
   }
 };
-
-/* ---- the pot total (total.json is written by the Monzo sync on the NAS) ---- */
-const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
-const gbpExact = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
-function ago(iso) {
-  const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-  if (!isFinite(mins)) return "";
-  if (mins < 2) return "just now";
-  if (mins < 60) return mins + " minutes ago";
-  const h = Math.round(mins / 60);
-  return h < 24 ? h + (h === 1 ? " hour ago" : " hours ago") : new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-}
-async function loadTotal() {
-  const amount = document.getElementById("amount");
-  const meta = document.getElementById("amount-meta");
-  try {
-    const r = await fetch("total.json?t=" + Date.now(), { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status);
-    const d = await r.json();
-    const pounds = (Number(d.total_pence) || 0) / 100;
-    amount.textContent = Number.isInteger(pounds) ? gbp.format(pounds) : gbpExact.format(pounds);
-    const n = Number(d.count) || 0;
-    const people = n === 0 ? "Be the first to give" : (n === 1 ? "From 1 contribution" : "From " + n + " contributions");
-    meta.textContent = d.updated ? people + " · updated " + ago(d.updated) : people;
-  } catch (e) {
-    if (amount.textContent.includes("—")) meta.textContent = "The total will show here shortly.";
-  }
-}
-loadTotal();
-setInterval(loadTotal, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) loadTotal(); });
 
 /* ---- card messages ---- */
 const form = document.getElementById("message-form");
@@ -364,31 +257,6 @@ form.addEventListener("submit", async (e) => {
     send.disabled = false; send.textContent = "Send message";
   }
 });
-
-/* ---- spread the word ---- */
-(function () {
-  const url = "https://otters2026.carrollparker.me/";
-  const title = "Otters Christmas Gift!";
-  const text = "We're collecting a Christmas thank-you gift for Mrs Salter, Mrs Beckerson and Mrs Naylor. Give what you like here:";
-  const status = document.getElementById("share-status");
-  document.getElementById("share-wa").href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
-  document.getElementById("share-email").href = "mailto:?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text + "\n\n" + url);
-  const nativeBtn = document.getElementById("share-native");
-  if (navigator.share) {
-    nativeBtn.hidden = false;
-    nativeBtn.addEventListener("click", async () => {
-      try { await navigator.share({ title, text, url }); } catch (e) { /* closed the share sheet */ }
-    });
-  }
-  document.getElementById("share-copy").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      status.textContent = "Link copied. Paste it into a message.";
-    } catch (e) {
-      status.textContent = url;
-    }
-  });
-})();
 
 /* ---- gentle snowfall ---- */
 (function () {
